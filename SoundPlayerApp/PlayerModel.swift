@@ -437,10 +437,16 @@ final class PlayerModel: ObservableObject {
     }
 
     /// Next button: the first queued track, otherwise the next one in the list.
+    /// After "Clear Up Next" with nothing queued since, there is no next
+    /// track: playback stops right away.
     func playNext() {
         if let entry = playNextQueue.first {
             playNextQueue.removeFirst()
             startQueued(entry)
+            return
+        }
+        if stopsAfterCurrent {
+            stopPlayback()
             return
         }
         guard let next = adjacentTrack(offset: 1, wrap: repeatMode != .off) else { return }
@@ -456,6 +462,20 @@ final class PlayerModel: ObservableObject {
         }
         guard let previous = adjacentTrack(offset: -1, wrap: repeatMode != .off) else { return }
         play(previous)
+    }
+
+    /// Stop as if the current track had ended: nothing loaded, the track is
+    /// kept so Play restarts it.
+    private func stopPlayback() {
+        guard currentItem != nil else { return }
+        log("[PlayerModel] Stopped: Up Next was cleared")
+        player.pause()
+        player.removeAllItems()
+        preloaded = nil
+        currentItem = nil
+        clock.currentTime = 0
+        updateNowPlaying()
+        updateUpNext()
     }
 
     // MARK: - Play Next queue
