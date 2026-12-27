@@ -1340,6 +1340,7 @@ struct TrackListView: View {
             TableColumn("Time", value: \.durationMs) { track in
                 Text(Formatters.duration(milliseconds: track.durationMs))
                     .monospacedDigit()
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .width(min: 40, ideal: 50)
             .customizationID("time")
@@ -1348,12 +1349,15 @@ struct TrackListView: View {
                 // Blank rather than "0" for tracks never played
                 Text(track.playCount > 0 ? "\(track.playCount)" : "")
                     .monospacedDigit()
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .width(min: 40, ideal: 50)
             .customizationID("plays")
 
             TableColumn("Last Played", value: \.lastPlayedSortDate) { track in
                 Text(Formatters.lastPlayed(track.lastPlayedDate))
+                    .monospacedDigit() // digits line up down the column
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .width(min: 60, ideal: 130)
             .customizationID("lastPlayed")
