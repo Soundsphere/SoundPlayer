@@ -1,0 +1,32 @@
+name: SoundPlayer
+options:
+  bundleIdPrefix: com.soundsphere
+  deploymentTarget:
+    macOS: "14.0"
+  developmentLanguage: en
+
+packages:
+  SoundPlayer:
+    path: ../SoundPlayer
+
+targets:
+  SoundPlayer:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: .
+        excludes:
+          - "project.yml"
+    dependencies:
+      - package: SoundPlayer
+        product: MusicDbParser
+    settings:
+      base:
+        INFOPLIST_FILE: Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.soundsphere.SoundPlayer
+        SWIFT_VERSION: "5.9"
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: SoundPlayer.entitlements
